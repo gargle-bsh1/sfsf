@@ -1,0 +1,452 @@
+/* Alba Matches Generator */
+/* Neo Sans Arabic Font */
+@font-face {
+    font-family: 'Neo Sans Arabic';
+    src: local('Neo Sans Arabic');
+    font-weight: normal;
+    font-style: normal;
+}
+
+* { box-sizing: border-box; }
+
+.alba-mg-wrap { font-family: 'Neo Sans Arabic', 'Segoe UI', Tahoma, sans-serif; color: #e2e8f0; direction: rtl; max-width: 1200px; margin: 20px auto; padding: 0 10px; }
+#wpcontent { background: #0f1117; }
+
+/* Header */
+.alba-mg-header { background: linear-gradient(135deg, #1a1f2e, #2d3748); border-radius: 12px; padding: 18px 24px; margin-bottom: 16px; display: flex; align-items: center; gap: 14px; }
+.alba-mg-logo { display: flex; align-items: center; gap: 12px; }
+.alba-mg-icon { font-size: 32px; }
+.alba-mg-header h1 { margin: 0; font-size: 18px; color: #fff; }
+.alba-mg-header p  { margin: 3px 0 0; font-size: 12px; color: #94a3b8; }
+
+/* Toolbar */
+.alba-mg-toolbar { background: #1e2535; border-radius: 10px; padding: 12px 18px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.alba-mg-date-nav { display: flex; align-items: center; gap: 8px; }
+.alba-date-display { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.alba-date-display label { font-size: 11px; color: #94a3b8; font-weight: 600; letter-spacing: 0.3px; }
+.alba-date-display input[type="date"] { background: #2d3748; border: 1px solid #4a5568; color: #e2e8f0; border-radius: 6px; padding: 6px 12px; font-size: 13px; height: 36px; cursor: pointer; }
+.alba-date-display input[type="date"]:focus { outline: none; border-color: #3b82f6; }
+.alba-mg-toolbar-actions { display: flex; gap: 8px; }
+
+/* Buttons */
+.alba-btn { border: none; border-radius: 8px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.2s; }
+.alba-btn-primary { background: #3b82f6; color: #fff; }
+.alba-btn-primary:hover { background: #2563eb; }
+.alba-btn-ghost { background: #2d3748; color: #e2e8f0; }
+.alba-btn-ghost:hover { background: #4a5568; }
+.alba-btn-danger { background: #7f1d1d; color: #fca5a5; border: 1px solid #dc2626; }
+.alba-btn-danger:hover { background: #dc2626; color: #fff; }
+.alba-btn-sm { background: #2d3748; color: #cbd5e0; padding: 5px 10px; font-size: 12px; border-radius: 6px; }
+.alba-btn-sm:hover { background: #4a5568; }
+.alba-btn-publish { background: #10b981; color: #fff; }
+.alba-btn-publish:hover { background: #059669; }
+
+/* Status bar */
+.alba-mg-status { border-radius: 8px; padding: 9px 14px; margin-bottom: 12px; font-size: 13px; font-weight: 500; }
+.alba-mg-status.loading { background: #1e3a5f; color: #93c5fd; }
+.alba-mg-status.success { background: #064e3b; color: #6ee7b7; }
+.alba-mg-status.error   { background: #7f1d1d; color: #fca5a5; }
+
+/* Results header */
+.alba-mg-results-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+.results-info { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #94a3b8; }
+.badge-exists { background: #1e3a5f; color: #93c5fd; padding: 2px 8px; border-radius: 20px; font-size: 11px; display: none; }
+.results-actions { display: flex; gap: 6px; align-items: center; }
+
+/* Table */
+.alba-matches-table-wrap { background: #1a1f2e; border-radius: 12px; overflow: hidden; border: 1px solid #2d3748; }
+.alba-matches-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.alba-matches-table thead tr { background: #252d3d; }
+.alba-matches-table thead th { padding: 9px 12px; color: #94a3b8; font-weight: 600; text-align: right; font-size: 11px; border-bottom: 1px solid #374151; white-space: nowrap; }
+
+/* League separator */
+.league-row td { background: #111827; padding: 7px 14px; border-bottom: 1px solid #1e2535; }
+.league-sep-title { font-size: 12px; font-weight: 700; color: #f59e0b; }
+
+/* Match rows */
+.match-row { border-bottom: 1px solid #1e2535; transition: background 0.15s; }
+.match-row:hover { background: #1e2535; }
+.match-row.row-live { background: rgba(229,62,62,0.06); }
+.match-row.row-live:hover { background: rgba(229,62,62,0.1); }
+.match-row.selected { background: #1e3a5f !important; }
+.match-row td { padding: 8px 12px; vertical-align: middle; }
+
+/* Check col */
+.col-check { width: 32px; text-align: center; }
+.col-check input[type="checkbox"] { cursor: pointer; accent-color: #3b82f6; width: 14px; height: 14px; }
+.tbl-check-published { color: #10b981; font-size: 13px; font-weight: 700; }
+
+/* Teams col */
+.col-teams { }
+.tbl-teams { display: flex; align-items: center; gap: 0; }
+
+.tbl-team { display: flex; align-items: center; gap: 5px; flex: 1; }
+.tbl-team.home { justify-content: flex-end; }
+.tbl-team.away { justify-content: flex-start; }
+
+.tbl-logo { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.tbl-logo img { width: 26px; height: 26px; object-fit: contain; border-radius: 50%; }
+.tbl-name { font-size: 13px; font-weight: 600; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; display: block; }
+
+/* Score box */
+.tbl-score-wrap { flex-shrink: 0; margin: 0 8px; }
+.tbl-score-box { display: flex; align-items: center; gap: 4px; background: #2d3748; border-radius: 6px; padding: 4px 8px; min-width: 60px; justify-content: center; }
+.tbl-score-box span { font-size: 15px; font-weight: 700; color: #fff; line-height: 1; }
+.tbl-score-box .score-dash { color: #6b7280; font-size: 13px; }
+.tbl-score-box.score-live { background: #7f1d1d; }
+.tbl-score-box.score-live span { color: #fca5a5; }
+.tbl-score-box.upcoming-score .score-dash { font-size: 12px; font-weight: 700; color: #60a5fa; }
+
+/* Time col */
+.col-time { width: 80px; text-align: center; white-space: nowrap; }
+.tbl-time-val { font-size: 14px; font-weight: 700; color: #60a5fa; }
+.tbl-date-val { font-size: 10px; color: #6b7280; margin-top: 2px; }
+
+/* Channel / Commentator cols */
+.col-channel, .col-comm { width: 150px; }
+.tbl-meta-val  { font-size: 11px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; max-width: 145px; }
+.tbl-meta-muted { font-size: 13px; color: #374151; }
+.tbl-editable { cursor: pointer; display: block; min-height: 22px; border-radius: 4px; padding: 2px 6px; transition: background .15s, outline .15s; position: relative; }
+.tbl-editable:hover { background: rgba(99,102,241,.12); outline: 1.5px dashed #6366f1; }
+.tbl-editable:hover::after { content: ' ✎'; font-size: 10px; color: #6366f1; }
+.tbl-inline-input { width: 128px; font-size: 12px; padding: 4px 7px; border: 2px solid #6366f1; border-radius: 5px; background: #fff; color: #111; outline: none; box-shadow: 0 0 0 3px rgba(99,102,241,.25); display: block; }
+
+/* Status col */
+.col-status { width: 110px; white-space: nowrap; }
+.tbl-badge { display: inline-block; padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.tbl-badge.live { background: #7f1d1d; color: #fca5a5; animation: pulse 1.5s infinite; }
+.tbl-badge.ended { background: #064e3b; color: #6ee7b7; }
+.tbl-badge.postponed { background: #374151; color: #9ca3af; }
+.tbl-badge.upcoming  { background: #1e3a5f; color: #93c5fd; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.7} }
+
+/* Actions col */
+.col-actions { width: 100px; white-space: nowrap; }
+.tbl-btn { border: none; border-radius: 6px; padding: 4px 7px; font-size: 12px; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 3px; }
+.tbl-btn-update  { background: #1e3a5f; color: #93c5fd; }
+.tbl-btn-update:hover  { background: #2563eb; color: #fff; }
+.tbl-btn-edit    { background: #2d3748; color: #e2e8f0; }
+.tbl-btn-edit:hover    { background: #4a5568; }
+.tbl-btn-view    { background: #064e3b; color: #6ee7b7; text-decoration: none; }
+.tbl-btn-view:hover    { background: #059669; color: #fff; }
+.tbl-btn-publish { background: #10b981; color: #fff; font-size: 12px; padding: 5px 10px; }
+.tbl-btn-publish:hover { background: #059669; }
+.tbl-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Modal */
+.alba-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 9999; display: flex; align-items: center; justify-content: center; }
+.alba-modal-box { background: #1e2535; border-radius: 12px; width: 480px; max-width: 95vw; border: 1px solid #2d3748; }
+.alba-modal-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid #2d3748; }
+.alba-modal-header h3 { margin: 0; font-size: 14px; color: #fff; }
+.alba-modal-close { background: none; border: none; color: #94a3b8; font-size: 16px; cursor: pointer; }
+.alba-modal-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.alba-field label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+.alba-field input, .alba-field textarea { width: 100%; background: #2d3748; border: 1px solid #4a5568; color: #e2e8f0; border-radius: 6px; padding: 7px 10px; font-size: 13px; resize: vertical; }
+.alba-modal-footer { padding: 12px 18px; border-top: 1px solid #2d3748; display: flex; gap: 8px; justify-content: flex-end; }
+
+/* Log */
+#alba-mg-publish-log { background: #1a1f2e; border-radius: 10px; padding: 12px; margin-top: 12px; border: 1px solid #2d3748; }
+.log-entry { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid #1e2535; font-size: 12px; }
+.log-entry:last-child { border-bottom: none; }
+.log-title { font-weight: 600; color: #e2e8f0; flex: 1; }
+.log-msg { color: #94a3b8; }
+.log-entry a { color: #60a5fa; text-decoration: none; margin-right: 4px; }
+
+/* ── Settings Page ── */
+.alba-settings-wrap { max-width: 1100px; margin: 20px auto; padding: 0 10px; }
+
+.alba-settings-layout { display: grid; grid-template-columns: 280px 1fr; gap: 20px; align-items: start; }
+
+/* Variables panel */
+.alba-vars-panel { background: #1e2535; border-radius: 10px; padding: 18px; border: 1px solid #2d3748; position: sticky; top: 32px; }
+.alba-vars-title { font-size: 13px; font-weight: 700; color: #f59e0b; margin-bottom: 8px; }
+.alba-vars-hint { font-size: 11px; color: #6b7280; margin-bottom: 14px; line-height: 1.6; }
+.alba-vars-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.alba-vars-table thead tr { background: #252d3d; }
+.alba-vars-table th { padding: 6px 8px; color: #94a3b8; font-weight: 600; text-align: right; border-bottom: 1px solid #374151; }
+.alba-vars-table td { padding: 6px 8px; border-bottom: 1px solid #1e2535; color: #cbd5e0; }
+.alba-vars-table code { background: #252d3d; color: #60a5fa; padding: 1px 5px; border-radius: 4px; font-size: 11px; }
+
+/* Settings fields */
+.alba-settings-fields { display: flex; flex-direction: column; gap: 14px; }
+.alba-settings-section { background: #1e2535; border-radius: 10px; padding: 16px 20px; border: 1px solid #2d3748; }
+.alba-settings-section-title { font-size: 13px; font-weight: 700; color: #e2e8f0; margin-bottom: 10px; }
+.alba-settings-input, .alba-settings-select, .alba-settings-textarea {
+    width: 100%; background: #252d3d; border: 1px solid #374151; color: #e2e8f0;
+    border-radius: 6px; padding: 8px 12px; font-size: 13px; box-sizing: border-box;
+}
+.alba-settings-input:focus, .alba-settings-select:focus, .alba-settings-textarea:focus {
+    outline: none; border-color: #3b82f6;
+}
+.alba-settings-textarea { resize: vertical; font-family: monospace; line-height: 1.6; }
+.alba-settings-hint { font-size: 11px; color: #6b7280; margin-top: 8px; line-height: 1.6; }
+.alba-settings-save { display: flex; justify-content: flex-end; }
+
+/* ══════════════════════════════════════════
+   SETTINGS PAGE — Full Redesign
+   ══════════════════════════════════════════ */
+
+.alba-settings-wrap { 
+    font-family: 'Neo Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+    direction: rtl; 
+    max-width: 1100px; 
+    margin: 20px auto; 
+    padding: 0 10px;
+    color: #e2e8f0;
+}
+
+/* Header */
+.alba-settings-header {
+    background: linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%);
+    border-radius: 14px;
+    padding: 22px 28px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #2d3748;
+}
+.alba-settings-header-title { font-size: 20px; font-weight: 700; color: #fff; margin: 0; }
+.alba-settings-header-sub { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+.alba-settings-header-icon { font-size: 36px; opacity: 0.8; }
+
+/* Success notice */
+.alba-settings-notice {
+    background: #064e3b;
+    border: 1px solid #065f46;
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 18px;
+    color: #6ee7b7;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Layout: sidebar + fields */
+.alba-settings-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+/* ── Sidebar (Variables) ── */
+.alba-vars-panel {
+    background: #1a1f2e;
+    border-radius: 12px;
+    border: 1px solid #2d3748;
+    overflow: hidden;
+    position: sticky;
+    top: 32px;
+}
+.alba-vars-panel-header {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1100;
+}
+.alba-vars-panel-body { padding: 14px 16px; }
+.alba-vars-hint { font-size: 11px; color: #6b7280; margin-bottom: 14px; line-height: 1.7; }
+.alba-vars-table { width: 100%; border-collapse: collapse; }
+.alba-vars-table thead th {
+    background: #252d3d;
+    padding: 7px 10px;
+    font-size: 11px;
+    color: #94a3b8;
+    font-weight: 600;
+    text-align: right;
+    border-bottom: 1px solid #374151;
+}
+.alba-vars-table tbody tr { border-bottom: 1px solid #1e2535; }
+.alba-vars-table tbody tr:last-child { border-bottom: none; }
+.alba-vars-table td { padding: 7px 10px; font-size: 11px; color: #cbd5e0; }
+.alba-vars-table code {
+    background: #1e3a5f;
+    color: #60a5fa;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-family: monospace;
+    white-space: nowrap;
+}
+
+/* ── Fields Column ── */
+.alba-settings-fields { display: flex; flex-direction: column; gap: 14px; }
+
+.alba-settings-card {
+    background: #1a1f2e;
+    border-radius: 12px;
+    border: 1px solid #2d3748;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+.alba-settings-card:focus-within { border-color: #3b82f6; }
+.alba-settings-card-header {
+    padding: 12px 18px;
+    background: #1e2535;
+    border-bottom: 1px solid #2d3748;
+    font-size: 13px;
+    font-weight: 700;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.alba-settings-card-body { padding: 16px 18px; }
+.alba-settings-card-hint {
+    font-size: 11px;
+    color: #6b7280;
+    margin-top: 8px;
+    line-height: 1.7;
+}
+
+.alba-settings-input,
+.alba-settings-select,
+.alba-settings-textarea {
+    width: 100%;
+    background: #0f1117;
+    border: 1px solid #374151;
+    color: #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: 'Neo Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+}
+.alba-settings-input:focus,
+.alba-settings-select:focus,
+.alba-settings-textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+.alba-settings-select { cursor: pointer; }
+.alba-settings-textarea {
+    resize: vertical;
+    min-height: 150px;
+    line-height: 1.7;
+}
+
+/* Save button row */
+.alba-settings-save-row {
+    background: #1a1f2e;
+    border-radius: 12px;
+    border: 1px solid #2d3748;
+    padding: 16px 18px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+.alba-settings-save-row .alba-btn-primary {
+    padding: 10px 24px;
+    font-size: 14px;
+}
+
+/* Force dark bg on settings page too */
+.alba-settings-wrap ~ * { background: #0f1117; }
+
+/* Toggle switch */
+.alba-settings-card-header { justify-content: space-between; }
+.alba-toggle { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+.alba-toggle input { opacity: 0; width: 0; height: 0; }
+.alba-toggle-slider {
+    position: absolute; inset: 0;
+    background: #374151; border-radius: 24px; cursor: pointer;
+    transition: background 0.2s;
+}
+.alba-toggle-slider:before {
+    content: ''; position: absolute;
+    width: 18px; height: 18px; left: 3px; bottom: 3px;
+    background: #fff; border-radius: 50%;
+    transition: transform 0.2s;
+}
+.alba-toggle input:checked + .alba-toggle-slider { background: #10b981; }
+.alba-toggle input:checked + .alba-toggle-slider:before { transform: translateX(20px); }
+
+/* Action notice (appears above table after publish/update) */
+.alba-action-notice {
+    background: linear-gradient(135deg, #064e3b, #065f46);
+    border: 1px solid #10b981;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-bottom: 12px;
+    color: #6ee7b7;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 1;
+    transition: opacity 0.6s ease;
+}
+.alba-action-notice.fade-out { opacity: 0; }
+
+/* =====================================================
+   Row Update Overlay Effect
+   ===================================================== */
+
+/* The row must have position:relative for the overlay to work */
+.match-row {
+    position: relative;
+}
+
+/* The overlay element injected by JS */
+.row-update-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    backdrop-filter: blur(1px);
+    transition: opacity 0.25s ease; /* fade-IN only */
+}
+
+/* The centered label inside the overlay */
+.row-update-overlay .row-update-label {
+    background: rgba(5, 15, 25, 0.85);
+    color: #6ee7b7;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 6px 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(16, 185, 129, 0.55);
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.2);
+    white-space: nowrap;
+    transform: scale(0.85);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Active: fully visible, transition:none locks opacity so it cannot drift */
+.match-row.row-updating .row-update-overlay {
+    opacity: 1;
+    pointer-events: auto;
+    transition: none;
+}
+
+.match-row.row-updating .row-update-overlay .row-update-label {
+    transform: scale(1);
+}
+
+/* Fade-out triggered explicitly by .row-update-fade class */
+.row-update-overlay.row-update-fade {
+    opacity: 0;
+    transition: opacity 0.5s ease !important;
+}
+
+/* Subtle background pulse on the row itself */
+@keyframes rowUpdateFlash {
+    0%   { background-color: transparent; }
+    20%  { background-color: rgba(16, 185, 129, 0.1); }
+    100% { background-color: transparent; }
+}
+
+.match-row.row-updating {
+    animation: rowUpdateFlash 2.8s ease forwards;
+}
